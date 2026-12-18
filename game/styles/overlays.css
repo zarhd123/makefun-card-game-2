@@ -1,0 +1,79 @@
+/* Wayang Kartu — title, babak-end, win/loss and help overlays. */
+.overlay {
+  position: absolute; inset: 0; z-index: 20; display: none;
+  background: rgba(46,26,10,.45);
+}
+.overlay-show { display: block; }
+.overlay-title {
+  background:
+    radial-gradient(ellipse 820px 500px at 50% 30%, #fdf3d8, #f3e5c3 70%, #e6cf9c);
+  padding: 34px 56px;
+}
+.title-kicker {
+  font-size: 17px; font-weight: bold; letter-spacing: 6px; color: #c0392b;
+  text-align: left;
+}
+.game-title {
+  font-size: 92px; line-height: .94; letter-spacing: 3px; color: #241a10;
+  text-shadow: 3px 3px 0 #c9a227; margin: 4px 0 10px;
+}
+.title-sub { font-size: 20px; max-width: 560px; line-height: 1.4; color: #4a2c14; }
+.title-heroes {
+  position: absolute; right: 64px; top: 52px; display: flex; gap: 18px;
+}
+.title-heroes .card { width: 158px; height: 224px; }
+.howto { display: flex; gap: 14px; margin: 26px 0 18px; max-width: 760px; }
+.howto-step {
+  flex: 1; display: flex; gap: 10px; align-items: flex-start;
+  background: rgba(255,248,231,.85); border: 2.5px solid #4a2c14;
+  border-radius: 13px; padding: 12px 14px; font-size: 16.5px; line-height: 1.35;
+}
+.howto-step b {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: #c0392b; color: #fff8e7; display: flex;
+  align-items: center; justify-content: center; font-size: 17px;
+}
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 26px; max-width: 900px; }
+.legend-row { display: flex; align-items: center; gap: 9px; font-size: 16px; }
+.legend-row b { letter-spacing: 1.5px; min-width: 118px; }
+.big-btn {
+  margin-top: 24px; padding: 15px 46px; font-size: 25px; font-weight: bold;
+  letter-spacing: 2px; background: linear-gradient(#f2c94c, #c9a227);
+  color: #2e1a0a; border: 3.5px solid #2e1a0a; border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(46,26,10,.4);
+}
+.big-btn:hover { transform: translateY(-3px) scale(1.02); }
+.ghost-btn {
+  margin-top: 24px; padding: 15px 30px; font-size: 20px; font-weight: bold;
+  letter-spacing: 1.5px; background: transparent; color: #4a2c14;
+  border: 3px solid #4a2c14; border-radius: 15px;
+}
+.title-keys { margin-top: 14px; font-size: 15px; font-weight: bold; color: #6b4d26; }
+
+.end-panel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 720px; text-align: center; padding: 34px 44px 38px;
+  background: linear-gradient(#fffdf4, #f3e5c3);
+  border: 4px solid #2e1a0a; border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+.end-panel-match { width: 780px; padding-top: 26px; }
+.overlay-win .end-panel { border-color: #c9a227; box-shadow: 0 0 0 5px #f2c94c, 0 24px 60px rgba(0,0,0,.5); }
+.overlay-loss { background: rgba(20,10,4,.62); }
+.end-kicker { font-size: 16px; font-weight: bold; letter-spacing: 5px; color: #c0392b; }
+.end-title { font-size: 52px; letter-spacing: 2px; margin: 6px 0 8px; color: #241a10; }
+.end-title-big { font-size: 66px; text-shadow: 3px 3px 0 #c9a227; }
+.overlay-loss .end-title-big { text-shadow: 3px 3px 0 #c0392b; }
+.end-hero { display: flex; justify-content: center; margin: 6px 0 12px; }
+.end-hero .card { width: 128px; height: 182px; }
+.end-score { font-size: 27px; font-weight: bold; color: #4a2c14; }
+.end-sub { font-size: 18px; line-height: 1.45; margin-top: 8px; color: #4a2c14; }
+.end-stats {
+  display: flex; flex-direction: column; gap: 5px; margin-top: 14px;
+  font-size: 17.5px; color: #4a2c14; line-height: 1.4;
+}
+.end-buttons { display: flex; gap: 16px; justify-content: center; }
+.help-panel { width: 820px; text-align: left; }
+.help-panel .end-title { text-align: center; font-size: 42px; }
+.help-panel p { font-size: 18px; line-height: 1.5; margin: 12px 0; color: #3a2812; }
+.help-panel .big-btn { display: block; margin: 20px auto 0; }

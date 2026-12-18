@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayang Kartu — Duel Semalam Suntuk</title>
+<meta name="description" content="Duel kartu wayang kulit melawan dalang AI: rebut sorak penonton dalam best of 3 babak.">
+<link rel="stylesheet" href="styles/stage-layout.css">
+<link rel="stylesheet" href="styles/cards.css">
+<link rel="stylesheet" href="styles/overlays.css">
+</head>
+<body>
+<div id="stage">
+  <div class="kelir-glow"></div>
+  <div class="gunungan gunungan-left"></div>
+  <div class="gunungan gunungan-right"></div>
+  <header id="top-bar">
+    <div class="brand">WAYANG KARTU</div>
+    <div id="babak-label">BABAK 1 • GILIRAN 1/8</div>
+    <div class="top-buttons">
+      <button id="help-btn" class="top-btn">BANTUAN (H)</button>
+      <button id="sound-btn" class="top-btn">SUARA: HIDUP</button>
+    </div>
+  </header>
+  <section id="score-player" class="score-ribbon ribbon-player"></section>
+  <section id="score-dalang" class="score-ribbon ribbon-dalang"></section>
+  <section id="opp-hand" class="opp-hand"></section>
+  <div id="tell-bubble" class="tell-bubble"></div>
+  <main id="centre-duel" class="centre-duel"></main>
+  <div id="banner" class="banner"></div>
+  <nav id="arena-row" class="arena-row"></nav>
+  <section id="player-hand" class="player-hand"></section>
+  <div class="footer-hint">←→ kartu • 1/2/3 arena • Enter tampilkan • rebut 21 sorak, menangi 2 babak</div>
+  <div id="overlay" class="overlay"></div>
+</div>
+<script src="src/config-palette.js"></script>
+<script src="src/card-deck.js"></script>
+<script src="src/game-state.js"></script>
+<script src="src/dalang-ai.js"></script>
+<script src="src/duel-rules.js"></script>
+<script src="src/audio-gamelan.js"></script>
+<script src="src/render-cards.js"></script>
+<script src="src/effects-petal.js"></script>
+<script src="src/render-table.js"></script>
+<script src="src/render-overlays.js"></script>
+<script src="src/scenes-screenshots.js"></script>
+<script src="src/input-controls.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

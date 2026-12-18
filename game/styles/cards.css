@@ -1,0 +1,82 @@
+/* Wayang Kartu — the cards themselves: parchment, family band, wayang
+   silhouette, three huge arena values. Legible first, pretty second. */
+.card {
+  position: relative; flex: none; display: flex; flex-direction: column;
+  background: linear-gradient(#fffdf4, #f7ead0);
+  border: 3.5px solid #2e1a0a; border-radius: 15px; overflow: hidden;
+  box-shadow: 0 9px 20px rgba(46,26,10,.42);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card-hand { width: 136px; height: 198px; }
+.card-duel { width: 176px; height: 244px; }
+.card-opp { width: 74px; height: 104px; }
+#player-hand .card { cursor: pointer; }
+#player-hand .card:hover { transform: translateY(-16px) rotate(0deg) !important; }
+#player-hand .card.selected {
+  transform: translateY(-24px) rotate(0deg) !important;
+  border-color: #c9a227;
+  box-shadow: 0 0 0 4px #f2c94c, 0 18px 30px rgba(46,26,10,.5);
+}
+.played-player { animation: slide-from-hand .55s cubic-bezier(.2,1.4,.4,1); }
+.played-dalang { animation: slide-from-dalang .55s cubic-bezier(.2,1.4,.4,1); }
+@keyframes slide-from-hand {
+  from { transform: translateY(150px) rotate(-7deg); opacity: .4; }
+  to { transform: translateY(0) rotate(-1.5deg); opacity: 1; }
+}
+@keyframes slide-from-dalang {
+  from { transform: translateY(-130px) rotate(7deg); opacity: .4; }
+  to { transform: translateY(0) rotate(1.5deg); opacity: 1; }
+}
+.duel-winner {
+  border-color: #c9a227; z-index: 2;
+  box-shadow: 0 0 0 5px #f2c94c, 0 26px 44px rgba(46,26,10,.55);
+  animation: winner-grow .6s ease both;
+}
+@keyframes winner-grow { from { scale: 1; } to { scale: 1.07; } }
+.duel-loser { filter: saturate(.55) brightness(.92); scale: .96; }
+
+.card-top {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  color: #fff8e7; padding: 4px 4px 3px;
+}
+.card-top svg { filter: brightness(3.4); }
+.card-family { font-size: 12.5px; font-weight: bold; letter-spacing: 2.5px; }
+.card-duel .card-family { font-size: 15px; }
+.card-name {
+  text-align: center; font-weight: bold; font-size: 16.5px; line-height: 1.12;
+  padding: 5px 4px 0; color: #241a10;
+}
+.card-duel .card-name { font-size: 21px; }
+.card-art { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.wayang-figure { height: 80px; }
+.card-duel .wayang-figure { height: 116px; }
+.title-heroes .wayang-figure, .end-hero .wayang-figure { height: 92px; }
+.card-epithet {
+  text-align: center; font-style: italic; font-size: 11px; color: #6b4d26;
+  padding: 0 5px 3px; line-height: 1.12; min-height: 26px;
+}
+.card-duel .card-epithet { font-size: 13.5px; }
+.card-stats { display: flex; border-top: 2.5px solid #2e1a0a; }
+.stat {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 2px 0 3px; background: var(--stat-soft);
+  border-right: 1.5px solid rgba(46,26,10,.35);
+}
+.stat:last-child { border-right: none; }
+.stat-num { font-size: 25px; font-weight: bold; line-height: 1; color: var(--stat); }
+.card-duel .stat-num { font-size: 34px; }
+.stat-label { font-size: 9.5px; font-weight: bold; letter-spacing: 1.2px; color: #4a2c14; }
+.card-duel .stat-label { font-size: 11.5px; }
+.stat-active { background: var(--stat); box-shadow: inset 0 0 0 2.5px #fff8e7; }
+.stat-active .stat-num, .stat-active .stat-label { color: #fff8e7; }
+.stat-active svg { filter: brightness(3.4); }
+
+.card-back {
+  background: linear-gradient(#4a2c14, #2e1a0a);
+  align-items: center; justify-content: center; padding: 7px;
+}
+.card-back svg { width: 100%; height: 100%; }
+.card-back-label {
+  position: absolute; bottom: 12px; left: 0; right: 0; text-align: center;
+  color: #f2c94c; font-size: 13px; font-weight: bold; letter-spacing: 2px;
+}
